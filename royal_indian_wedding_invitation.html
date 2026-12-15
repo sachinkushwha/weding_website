@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubh Vivah - Royal Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Royal Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for gentle synthesized wedding instrumental music -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royalMaroon: '#5A0E1D',
+                        deepMaroon: '#3D0712',
+                        royalGold: '#D4AF37',
+                        lightGold: '#F3E5AB',
+                        warmCream: '#FDF8F2',
+                        softPeach: '#F9ECE4',
+                        hennaGreen: '#2D5A27',
+                        haldiYellow: '#EAB308'
+                    },
+                    fontFamily: {
+                        royal: ['"Cinzel Decorative"', 'serif'],
+                        serifElegant: ['"Cormorant Garamond"', 'serif'],
+                        sansClean: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Patterns & Animations */
+        body {
+            background-color: #FDF8F2;
+            color: #3D0712;
+            overflow-x: hidden;
+        }
+
+        .mandala-bg {
+            background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+        }
+
+        .royal-border {
+            border: 2px solid #D4AF37;
+            box-shadow: inset 0 0 0 4px #FDF8F2, inset 0 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+
+        .royal-card-dark {
+            background: linear-gradient(145deg, #5A0E1D 0%, #3D0712 100%);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA771C 100%);
+            transition: all 0.3s ease;
+        }
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Slow Rotating Mandala */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 45s linear infinite;
+        }
+
+        /* Floating Petals Animation */
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(40px);
+                opacity: 0;
+            }
+        }
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 40;
+            pointer-events: none;
+            animation: floatDown linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDF8F2; }
+        ::-webkit-scrollbar-thumb { background: #5A0E1D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+</head>
+<body class="font-sansClean antialiased selection:bg-royalGold selection:text-deepMaroon">
+
+    <!-- Floating Rose Petals Container -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Floating Controls: Music Toggle & Customize Details -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col sm:flex-row gap-3">
+        <button id="music-toggle-btn" onclick="toggleMusic()" class="flex items-center gap-2 bg-deepMaroon/95 text-lightGold border border-royalGold px-4 py-2.5 rounded-full shadow-xl hover:bg-royalMaroon transition-all backdrop-blur-sm text-sm font-medium">
+            <i id="music-icon" class="fas fa-volume-mute text-royalGold"></i>
+            <span id="music-text">Shehnai & Sitar</span>
+        </button>
+        <button onclick="openCustomizeModal()" class="flex items-center gap-2 gold-btn text-deepMaroon font-semibold px-4 py-2.5 rounded-full shadow-xl text-sm">
+            <i class="fas fa-pen-fancy"></i>
+            <span>Customize Card</span>
+        </button>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-40 bg-deepMaroon/95 backdrop-blur-md border-b border-royalGold/30 text-warmCream shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#home" class="font-royal text-lg sm:text-xl text-royalGold tracking-wider flex items-center gap-2">
+                <span class="text-xl">ॐ</span>
+                <span id="nav-initials">A & A</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-7 text-sm font-medium tracking-wide">
+                <a href="#story" class="hover:text-royalGold transition">Hamari Kahani</a>
+                <a href="#events" class="hover:text-royalGold transition">Karyakram (Events)</a>
+                <a href="#venue" class="hover:text-royalGold transition">Venue & Guide</a>
+                <a href="#gallery" class="hover:text-royalGold transition">Gallery</a>
+                <a href="#rsvp" class="bg-royalGold text-deepMaroon px-4 py-1.5 rounded-full font-semibold hover:bg-lightGold transition">RSVP & Aashirwad</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-royalGold p-2 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-deepMaroon border-t border-royalGold/20 px-6 py-4 space-y-3 text-center">
+            <a href="#story" onclick="toggleMobileMenu()" class="block py-1 hover:text-royalGold">Hamari Kahani</a>
+            <a href="#events" onclick="toggleMobileMenu()" class="block py-1 hover:text-royalGold">Karyakram (Events)</a>
+            <a href="#venue" onclick="toggleMobileMenu()" class="block py-1 hover:text-royalGold">Venue & Guide</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1 hover:text-royalGold">Gallery</a>
+            <a href="#rsvp" onclick="toggleMobileMenu()" class="block py-2 bg-royalGold text-deepMaroon rounded-full font-semibold">RSVP & Aashirwad</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header id="home" class="relative min-h-[92vh] flex items-center justify-center royal-card-dark text-warmCream overflow-hidden px-4 py-16">
+        <!-- Decorative Rotating Mandala SVG in Background -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none">
+            <svg class="w-[650px] h-[650px] md:w-[850px] md:h-[850px] animate-spin-slow text-royalGold" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                <circle cx="100" cy="100" r="95" stroke-width="0.5" stroke-dasharray="3 3"/>
+                <circle cx="100" cy="100" r="80" stroke-width="1"/>
+                <circle cx="100" cy="100" r="60" stroke-width="0.6" stroke-dasharray="2 2"/>
+                <circle cx="100" cy="100" r="40" stroke-width="0.8"/>
+                <path d="M100 5 L105 40 L100 100 L95 40 Z M100 195 L105 160 L100 100 L95 160 Z M5 100 L40 105 L100 100 L40 95 Z M195 100 L160 105 L100 100 L160 95 Z" stroke-width="0.5"/>
+                <path d="M32 32 L60 55 L100 100 L55 60 Z M168 168 L140 145 L100 100 L145 140 Z M168 32 L145 60 L100 100 L140 55 Z M32 168 L55 140 L100 100 L60 145 Z" stroke-width="0.5"/>
+            </svg>
+        </div>
+
+        <!-- Corner Floral Ornaments -->
+        <div class="absolute top-4 left-4 w-20 h-20 border-t-2 border-l-2 border-royalGold/60 rounded-tl-2xl"></div>
+        <div class="absolute top-4 right-4 w-20 h-20 border-t-2 border-r-2 border-royalGold/60 rounded-tr-2xl"></div>
+        <div class="absolute bottom-4 left-4 w-20 h-20 border-b-2 border-l-2 border-royalGold/60 rounded-bl-2xl"></div>
+        <div class="absolute bottom-4 right-4 w-20 h-20 border-b-2 border-r-2 border-royalGold/60 rounded-br-2xl"></div>
+
+        <!-- Hero Main Content -->
+        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+            <!-- Ganesha Mantra -->
+            <div class="space-y-1">
+                <p class="text-royalGold text-2xl sm:text-3xl font-serifElegant">॥ श्री गणेशाय नमः ॥</p>
+                <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-lightGold/80">With the blessings of Almighty & Elders</p>
+            </div>
+
+            <!-- Invitation Intro -->
+            <p class="font-serifElegant italic text-lg sm:text-2xl text-lightGold/90 max-w-2xl mx-auto">
+                Aap sabhi ko hamari khushiyon mein shaamil hone ka sneh bhara nimantran hai
+            </p>
+
+            <!-- Couple Names -->
+            <div class="py-4">
+                <h1 class="font-royal text-4xl sm:text-6xl md:text-7xl font-bold gold-text-gradient leading-tight tracking-wide">
+                    <span id="hero-groom">Aarav</span>
+                    <span class="block sm:inline text-2xl sm:text-4xl mx-3 text-lightGold font-serifElegant italic">&amp;</span>
+                    <span id="hero-bride">Ananya</span>
+                </h1>
+                <p class="mt-3 text-sm sm:text-base tracking-[0.2em] uppercase text-royalGold font-medium">
+                    Ki Shubh Vivah Samaroh
+                </p>
+            </div>
+
+            <!-- Date & Location Pill -->
+            <div class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 bg-black/30 border border-royalGold/40 px-6 py-3 rounded-2xl backdrop-blur-sm">
+                <div class="flex items-center gap-2 text-lightGold">
+                    <i class="far fa-calendar-alt text-royalGold"></i>
+                    <span id="hero-date-text" class="font-serifElegant text-lg sm:text-xl font-semibold">December 14, 2026</span>
+                </div>
+                <span class="hidden sm:inline text-royalGold">•</span>
+                <div class="flex items-center gap-2 text-lightGold">
+                    <i class="fas fa-map-marker-alt text-royalGold"></i>
+                    <span id="hero-location-text" class="font-serifElegant text-lg sm:text-xl font-semibold">The Oberoi Udaivilas, Udaipur</span>
+                </div>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="pt-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-lightGold/75 mb-3">Shubh Muhurat Countdown</p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-black/40 border border-royalGold/40 rounded-xl p-3">
+                        <span id="cd-days" class="block font-royal text-2xl sm:text-3xl text-royalGold font-bold">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-lightGold/80">Days</span>
+                    </div>
+                    <div class="bg-black/40 border border-royalGold/40 rounded-xl p-3">
+                        <span id="cd-hours" class="block font-royal text-2xl sm:text-3xl text-royalGold font-bold">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-lightGold/80">Hours</span>
+                    </div>
+                    <div class="bg-black/40 border border-royalGold/40 rounded-xl p-3">
+                        <span id="cd-mins" class="block font-royal text-2xl sm:text-3xl text-royalGold font-bold">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-lightGold/80">Mins</span>
+                    </div>
+                    <div class="bg-black/40 border border-royalGold/40 rounded-xl p-3">
+                        <span id="cd-secs" class="block font-royal text-2xl sm:text-3xl text-royalGold font-bold">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-lightGold/80">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="pt-4">
+                <a href="#rsvp" class="inline-flex items-center gap-2 gold-btn text-deepMaroon font-bold px-8 py-3.5 rounded-full text-sm sm:text-base shadow-lg">
+                    <span>Apni Upasthiti Darj Karein (RSVP)</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. OUR STORY (HAMARI KAHANI) -->
+    <section id="story" class="py-20 px-4 max-w-6xl mx-auto mandala-bg">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-royalMaroon/70">Do Dilon Ka Milan</span>
+            <h2 class="font-royal text-3xl sm:text-4xl text-royalMaroon font-bold mt-2">Hamari Kahani</h2>
+            <div class="flex items-center justify-center gap-3 mt-3">
+                <span class="h-[1px] w-16 bg-royalGold"></span>
+                <i class="fas fa-heart text-royalGold text-sm"></i>
+                <span class="h-[1px] w-16 bg-royalGold"></span>
+            </div>
+            <p class="font-serifElegant text-xl text-deepMaroon/80 mt-4 italic">
+                "Kuch rishte upar waale ki marzi se bante hain, aur kuch ek cup chai ke saath shuru hote hain..."
+            </p>
+        </div>
+
+        <!-- Timeline Cards -->
+        <div class="grid md:grid-cols-3 gap-8 relative">
+            <!-- Milestone 1 -->
+            <div class="bg-white rounded-2xl p-6 royal-border shadow-md hover:shadow-xl transition relative">
+                <div class="w-12 h-12 rounded-full bg-royalMaroon text-royalGold flex items-center justify-center font-royal font-bold text-lg mb-4 shadow">
+                    01
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-royalGold bg-royalMaroon/10 px-3 py-1 rounded-full">October 2022 • Delhi</span>
+                <h3 class="font-serifElegant text-2xl font-bold text-royalMaroon mt-3">Pehli Mulaqat</h3>
+                <p class="text-sm text-gray-700 mt-2 leading-relaxed">
+                    Ek dost ki Diwali party mein dono ki pehli mulaqat hui. Baaton ka silsila jo ek mithaai ke dabbe se shuru hua, woh raat bhar chalta raha.
+                </p>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="bg-white rounded-2xl p-6 royal-border shadow-md hover:shadow-xl transition relative">
+                <div class="w-12 h-12 rounded-full bg-royalMaroon text-royalGold flex items-center justify-center font-royal font-bold text-lg mb-4 shadow">
+                    02
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-royalGold bg-royalMaroon/10 px-3 py-1 rounded-full">February 2023 • Lodhi Garden</span>
+                <h3 class="font-serifElegant text-2xl font-bold text-royalMaroon mt-3">Pehli Date & Dosti</h3>
+                <p class="text-sm text-gray-700 mt-2 leading-relaxed">
+                    Subah ki halki dhoop, kulhad wali chai aur dher saari hansi. Us din dono ne samajh liya ki yeh dosti ab zindagi bhar ka saath banne wali hai.
+                </p>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="bg-white rounded-2xl p-6 royal-border shadow-md hover:shadow-xl transition relative">
+                <div class="w-12 h-12 rounded-full bg-royalMaroon text-royalGold flex items-center justify-center font-royal font-bold text-lg mb-4 shadow">
+                    03
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-royalGold bg-royalMaroon/10 px-3 py-1 rounded-full">January 2026 • Udaipur</span>
+                <h3 class="font-serifElegant text-2xl font-bold text-royalMaroon mt-3">The Royal Proposal</h3>
+                <p class="text-sm text-gray-700 mt-2 leading-relaxed">
+                    Lake Pichola ke kinare dhalte suraj ke saath, <span class="story-groom font-semibold">Aarav</span> ne ghutno par baith kar <span class="story-bride font-semibold">Ananya</span> se pucha — "Kya tum hamesha ke liye meri banogi?" Aur jawab tha — "Haan!"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WEDDING EVENTS (SHADI KE KARYAKRAM) -->
+    <section id="events" class="py-20 px-4 royal-card-dark text-warmCream">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-royalGold">Utsav Aur Rasmein</span>
+                <h2 class="font-royal text-3xl sm:text-4xl gold-text-gradient font-bold mt-2">Shadi Ke Karyakram</h2>
+                <p class="font-serifElegant text-xl text-lightGold/85 mt-3 italic">
+                    Har rasam mein aapka swagat hai — rang, sangeet aur aashirwad ke saath
+                </p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="event-tabs">
+                <button onclick="filterEvents('all')" class="event-tab active px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-royalGold bg-royalGold text-deepMaroon transition">
+                    Sabhi Karyakram
+                </button>
+                <button onclick="filterEvents('haldi')" class="event-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-royalGold/50 text-lightGold hover:bg-royalGold/20 transition">
+                    🌼 Haldi & Mehendi
+                </button>
+                <button onclick="filterEvents('sangeet')" class="event-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-royalGold/50 text-lightGold hover:bg-royalGold/20 transition">
+                    🎶 Sangeet Night
+                </button>
+                <button onclick="filterEvents('wedding')" class="event-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-royalGold/50 text-lightGold hover:bg-royalGold/20 transition">
+                    🔥 Baraat & Pheras
+                </button>
+                <button onclick="filterEvents('reception')" class="event-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-royalGold/50 text-lightGold hover:bg-royalGold/20 transition">
+                    🥂 Royal Reception
+                </button>
+            </div>
+
+            <!-- Events Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="events-grid">
+                <!-- Card 1: Haldi -->
+                <div data-category="haldi" class="event-card bg-warmCream text-deepMaroon rounded-2xl p-6 border-2 border-royalGold shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                                🌼 Rasam 01
+                            </span>
+                            <span class="text-xs font-semibold text-royalMaroon/70">Day 1 • Morning</span>
+                        </div>
+                        <h3 class="font-royal text-2xl font-bold text-royalMaroon">Haldi Ki Dhoom</h3>
+                        <p class="font-serifElegant italic text-base text-gray-600 mt-1">Gende ke phool, haldi ke rang aur dhol ki thaap</p>
+                        <div class="mt-4 space-y-2.5 text-sm border-t border-royalGold/30 pt-4">
+                            <p class="flex items-center gap-2.5"><i class="far fa-calendar text-royalMaroon w-4"></i> <span class="event-day-1 font-medium">December 13, 2026</span></p>
+                            <p class="flex items-center gap-2.5"><i class="far fa-clock text-royalMaroon w-4"></i> <span>10:30 AM – 01:30 PM</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-map-pin text-royalMaroon w-4"></i> <span>Suryamahal Courtyard</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-tshirt text-royalMaroon w-4"></i> <span><strong>Dress Code:</strong> Shades of Yellow & Mustard</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Mehendi -->
+                <div data-category="haldi" class="event-card bg-warmCream text-deepMaroon rounded-2xl p-6 border-2 border-royalGold shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                🌿 Rasam 02
+                            </span>
+                            <span class="text-xs font-semibold text-royalMaroon/70">Day 1 • Afternoon</span>
+                        </div>
+                        <h3 class="font-royal text-2xl font-bold text-royalMaroon">Mehendi Hai Rachnewali</h3>
+                        <p class="font-serifElegant italic text-base text-gray-600 mt-1">Hathon mein mehendi aur lok geeton ki mehfil</p>
+                        <div class="mt-4 space-y-2.5 text-sm border-t border-royalGold/30 pt-4">
+                            <p class="flex items-center gap-2.5"><i class="far fa-calendar text-royalMaroon w-4"></i> <span class="event-day-1 font-medium">December 13, 2026</span></p>
+                            <p class="flex items-center gap-2.5"><i class="far fa-clock text-royalMaroon w-4"></i> <span>03:30 PM – 06:30 PM</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-map-pin text-royalMaroon w-4"></i> <span>Chandra Mahal Garden</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-tshirt text-royalMaroon w-4"></i> <span><strong>Dress Code:</strong> Mehendi Green & Pastels</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Sangeet -->
+                <div data-category="sangeet" class="event-card bg-warmCream text-deepMaroon rounded-2xl p-6 border-2 border-royalGold shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-300">
+                                🎶 Rasam 03
+                            </span>
+                            <span class="text-xs font-semibold text-royalMaroon/70">Day 1 • Night</span>
+                        </div>
+                        <h3 class="font-royal text-2xl font-bold text-royalMaroon">Sangeet & Cocktail</h3>
+                        <p class="font-serifElegant italic text-base text-gray-600 mt-1">Sitaron bhari raat, dance aur Bollywood tadka</p>
+                        <div class="mt-4 space-y-2.5 text-sm border-t border-royalGold/30 pt-4">
+                            <p class="flex items-center gap-2.5"><i class="far fa-calendar text-royalMaroon w-4"></i> <span class="event-day-1 font-medium">December 13, 2026</span></p>
+                            <p class="flex items-center gap-2.5"><i class="far fa-clock text-royalMaroon w-4"></i> <span>08:00 PM Onwards</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-map-pin text-royalMaroon w-4"></i> <span>The Royal Ballroom</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-tshirt text-royalMaroon w-4"></i> <span><strong>Dress Code:</strong> Indo-Western Glam & Shimmer</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Baraat & Pheras -->
+                <div data-category="wedding" class="event-card bg-warmCream text-deepMaroon rounded-2xl p-6 border-2 border-royalGold shadow-xl flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300">
+                                🔥 Mukhya Samaroh
+                            </span>
+                            <span class="text-xs font-semibold text-royalMaroon/70">Day 2 • Shubh Vivah</span>
+                        </div>
+                        <h3 class="font-royal text-2xl sm:text-3xl font-bold text-royalMaroon">Shahi Baraat, Varmala & Saat Pheras</h3>
+                        <p class="font-serifElegant italic text-lg text-gray-600 mt-1">Agni ko sakshi maan kar saat janmon ka bandhan</p>
+                        <div class="grid sm:grid-cols-2 gap-3 mt-4 text-sm border-t border-royalGold/30 pt-4">
+                            <p class="flex items-center gap-2.5"><i class="far fa-calendar text-royalMaroon w-4"></i> <span class="event-day-2 font-semibold">December 14, 2026</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-horse text-royalMaroon w-4"></i> <span><strong>Baraat Swagat:</strong> 04:30 PM</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-fire text-royalMaroon w-4"></i> <span><strong>Varmala & Pheras:</strong> 07:15 PM</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-tshirt text-royalMaroon w-4"></i> <span><strong>Dress Code:</strong> Royal Ethnic (Red, Maroon, Gold)</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Reception -->
+                <div data-category="reception" class="event-card bg-warmCream text-deepMaroon rounded-2xl p-6 border-2 border-royalGold shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-400">
+                                🥂 Rasam 05
+                            </span>
+                            <span class="text-xs font-semibold text-royalMaroon/70">Day 3 • Evening</span>
+                        </div>
+                        <h3 class="font-royal text-2xl font-bold text-royalMaroon">Aashirwad & Reception</h3>
+                        <p class="font-serifElegant italic text-base text-gray-600 mt-1">Nav-dampati ko aashirwad aur Shahi Dawat</p>
+                        <div class="mt-4 space-y-2.5 text-sm border-t border-royalGold/30 pt-4">
+                            <p class="flex items-center gap-2.5"><i class="far fa-calendar text-royalMaroon w-4"></i> <span class="event-day-3 font-medium">December 15, 2026</span></p>
+                            <p class="flex items-center gap-2.5"><i class="far fa-clock text-royalMaroon w-4"></i> <span>07:30 PM Onwards</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-map-pin text-royalMaroon w-4"></i> <span>Lakefront Pavilion</span></p>
+                            <p class="flex items-center gap-2.5"><i class="fas fa-tshirt text-royalMaroon w-4"></i> <span><strong>Dress Code:</strong> Formal / Silk Sarees & Bandhgala</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. VENUE & TRAVEL GUIDE -->
+    <section id="venue" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-royalMaroon/70">Safar Aur Thikana</span>
+            <h2 class="font-royal text-3xl sm:text-4xl text-royalMaroon font-bold mt-2">Venue & Travel Guide</h2>
+            <div class="flex items-center justify-center gap-3 mt-3">
+                <span class="h-[1px] w-16 bg-royalGold"></span>
+                <i class="fas fa-compass text-royalGold text-sm"></i>
+                <span class="h-[1px] w-16 bg-royalGold"></span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Venue Address -->
+            <div class="bg-white rounded-2xl p-7 royal-border shadow-md text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-full bg-royalMaroon/10 text-royalMaroon flex items-center justify-center text-2xl">
+                    <i class="fas fa-gopuram"></i>
+                </div>
+                <h3 class="font-royal text-xl font-bold text-royalMaroon">Vivah Sthal (Venue)</h3>
+                <p id="venue-card-name" class="font-serifElegant text-xl font-bold text-deepMaroon">The Oberoi Udaivilas</p>
+                <p id="venue-card-address" class="text-sm text-gray-600 leading-relaxed">
+                    Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001
+                </p>
+                <a id="venue-map-link" href="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-royalMaroon border border-royalMaroon px-4 py-2 rounded-full hover:bg-royalMaroon hover:text-warmCream transition">
+                    <i class="fas fa-location-arrow"></i> Open in Google Maps
+                </a>
+            </div>
+
+            <!-- Travel Info -->
+            <div class="bg-white rounded-2xl p-7 royal-border shadow-md text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-full bg-royalMaroon/10 text-royalMaroon flex items-center justify-center text-2xl">
+                    <i class="fas fa-plane-arrival"></i>
+                </div>
+                <h3 class="font-royal text-xl font-bold text-royalMaroon">Kaise Pahunchein</h3>
+                <div class="text-sm text-gray-600 space-y-2 text-left bg-warmCream p-4 rounded-xl">
+                    <p><strong>✈️ By Air:</strong> Maharana Pratap Airport (UDR) se 45 mins ki doori par.</p>
+                    <p><strong>🚆 By Train:</strong> Udaipur City Railway Station se sirf 20 mins.</p>
+                    <p><strong>🚗 Chauffeur Pick-up:</strong> Airport/Station se complimentary shuttle available hai.</p>
+                </div>
+            </div>
+
+            <!-- Accommodation -->
+            <div class="bg-white rounded-2xl p-7 royal-border shadow-md text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-full bg-royalMaroon/10 text-royalMaroon flex items-center justify-center text-2xl">
+                    <i class="fas fa-concierge-bell"></i>
+                </div>
+                <h3 class="font-royal text-xl font-bold text-royalMaroon">Atithi Niwas (Stay)</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Sabhi mehmano ke thaharne ka shahi intezam venue ke <strong>Royal Heritage Wing</strong> mein kiya gaya hai.
+                </p>
+                <div class="text-xs bg-softPeach text-royalMaroon p-3 rounded-xl font-medium">
+                    Check-in: Dec 13 (11:00 AM) • Check-out: Dec 16 (12:00 PM)<br>
+                    Helpdesk: +91 98765 43210
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PHOTO GALLERY WITH LIGHTBOX -->
+    <section id="gallery" class="py-20 px-4 bg-softPeach/60 border-y border-royalGold/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-royalMaroon/70">Yaadon Ka Jharokha</span>
+                <h2 class="font-royal text-3xl sm:text-4xl text-royalMaroon font-bold mt-2">Pre-Wedding Gallery</h2>
+                <p class="font-serifElegant text-xl text-deepMaroon/80 mt-2 italic">Kuch haseen lamhe jo hamesha ke liye kaid ho gaye</p>
+            </div>
+
+            <!-- Curated Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div onclick="openLightbox(0)" class="group relative overflow-hidden rounded-2xl border-2 border-royalGold/50 cursor-pointer aspect-[4/5] shadow-md">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x750/5A0E1D/F3E5AB?text=Royal+Couple'" alt="Royal Indian Wedding Couple" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepMaroon/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <span class="text-lightGold font-serifElegant text-lg">Shahi Andaz</span>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox(1)" class="group relative overflow-hidden rounded-2xl border-2 border-royalGold/50 cursor-pointer aspect-[4/5] shadow-md">
+                    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x750/5A0E1D/F3E5AB?text=Mehendi+Hands'" alt="Bridal Mehendi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepMaroon/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <span class="text-lightGold font-serifElegant text-lg">Mehendi Ke Rang</span>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox(2)" class="group relative overflow-hidden rounded-2xl border-2 border-royalGold/50 cursor-pointer aspect-[4/5] shadow-md">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x750/5A0E1D/F3E5AB?text=Haldi+Celebration'" alt="Wedding Celebration" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepMaroon/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <span class="text-lightGold font-serifElegant text-lg">Khushiyon Ki Bahaar</span>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox(3)" class="group relative overflow-hidden rounded-2xl border-2 border-royalGold/50 cursor-pointer aspect-[4/5] shadow-md">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x750/5A0E1D/F3E5AB?text=Forever+Together'" alt="Couple Holding Hands" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepMaroon/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <span class="text-lightGold font-serifElegant text-lg">Saath Janmon Ka Vaada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE RSVP FORM & LIVE AASHIRWAD DEEWAR (BLESSINGS WALL) -->
+    <section id="rsvp" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-royalMaroon/70">Aapka Aashirwad Anmol Hai</span>
+            <h2 class="font-royal text-3xl sm:text-4xl text-royalMaroon font-bold mt-2">RSVP & Aashirwad Deewar</h2>
+            <p class="font-serifElegant text-xl text-deepMaroon/80 mt-2 italic">
+                Kripya apni upasthiti confirm karein aur nav-dampati ke liye apni shubhkamnayein likhein
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+            <!-- RSVP Form (Left 6 Cols) -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 royal-border shadow-xl">
+                <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-royalMaroon mb-1.5">Aapka Shubh Naam *</label>
+                        <input type="text" id="guest-name" required placeholder="e.g., Rajesh & Sunita Sharma" class="w-full px-4 py-3 rounded-xl border border-royalGold/60 bg-warmCream/50 focus:outline-none focus:border-royalMaroon text-sm">
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-royalMaroon mb-1.5">Phone / WhatsApp *</label>
+                            <input type="tel" id="guest-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl border border-royalGold/60 bg-warmCream/50 focus:outline-none focus:border-royalMaroon text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-royalMaroon mb-1.5">Mehmano Ki Sankhya</label>
+                            <select id="guest-count" class="w-full px-4 py-3 rounded-xl border border-royalGold/60 bg-warmCream/50 focus:outline-none focus:border-royalMaroon text-sm">
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests (Couple)</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests (Family)</option>
+                                <option value="5+">5+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Radio Buttons -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-royalMaroon mb-2">Kya Aap Padhar Rahe Hain? *</label>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="Haan, Zaroor Aayenge!" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-royalGold/40 peer-checked:border-royalMaroon peer-checked:bg-royalMaroon peer-checked:text-warmCream text-center text-sm font-semibold transition">
+                                    🎉 Haan, Zaroor Aayenge!
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="Maaf Kijiyega, Dil Se Saath Hain" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-royalGold/40 peer-checked:border-royalMaroon peer-checked:bg-royalMaroon peer-checked:text-warmCream text-center text-sm font-semibold transition">
+                                    💐 Maaf Kijiyega (Blessings Only)
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Events Checkboxes -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-royalMaroon mb-2">Kin Karyakramon Mein Shaamil Honge?</label>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="inline-flex items-center gap-1.5 bg-warmCream border border-royalGold/50 px-3 py-1.5 rounded-full text-xs cursor-pointer">
+                                <input type="checkbox" value="Haldi & Mehendi" checked class="accent-royalMaroon"> Haldi & Mehendi
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-warmCream border border-royalGold/50 px-3 py-1.5 rounded-full text-xs cursor-pointer">
+                                <input type="checkbox" value="Sangeet" checked class="accent-royalMaroon"> Sangeet
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-warmCream border border-royalGold/50 px-3 py-1.5 rounded-full text-xs cursor-pointer">
+                                <input type="checkbox" value="Baraat & Pheras" checked class="accent-royalMaroon"> Baraat & Pheras
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-warmCream border border-royalGold/50 px-3 py-1.5 rounded-full text-xs cursor-pointer">
+                                <input type="checkbox" value="Reception" checked class="accent-royalMaroon"> Reception
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Personal Blessing Message -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-royalMaroon mb-1.5">Shubhkamnayein / Aashirwad Sandesh *</label>
+                        <textarea id="guest-blessing" rows="3" required placeholder="Nav-dampati ke liye apna pyaar bhara sandesh likhein..." class="w-full px-4 py-3 rounded-xl border border-royalGold/60 bg-warmCream/50 focus:outline-none focus:border-royalMaroon text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full gold-btn text-deepMaroon font-bold py-3.5 rounded-xl shadow-lg text-sm uppercase tracking-wider">
+                        RSVP & Aashirwad Bhejein <i class="fas fa-paper-plane ml-1"></i>
+                    </button>
+                </form>
+
+                <!-- Toast Notification inside Form -->
+                <div id="rsvp-toast" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm text-center font-medium">
+                    🙏 Bahut Dhanyawad! Aapka RSVP aur Aashirwad Deewar par darj ho gaya hai.
+                </div>
+            </div>
+
+            <!-- Live Blessings Wall (Right 6 Cols) -->
+            <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center justify-between bg-royalMaroon text-warmCream px-5 py-3.5 rounded-2xl border border-royalGold">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fas fa-hands-praying text-royalGold text-lg"></i>
+                        <h3 class="font-royal text-lg text-royalGold">Aashirwad Deewar</h3>
+                    </div>
+                    <span id="blessings-count" class="text-xs bg-royalGold text-deepMaroon font-bold px-2.5 py-1 rounded-full">3 Blessings</span>
+                </div>
+
+                <div id="blessings-wall" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+                    <!-- Pre-populated Warm Blessings -->
+                    <div class="bg-white p-5 rounded-2xl border border-royalGold/50 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-royalMaroon text-sm">Dada-Dadi & Parivar</span>
+                            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-medium">🎉 Haan, Zaroor Aayenge!</span>
+                        </div>
+                        <p class="font-serifElegant text-lg text-gray-800 italic">
+                            "Ishwar kare aap dono ki jodi hamesha salamat rahe aur ghar mein khushiyon ki bahaar bani rahe. Dher saara aashirwad!"
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-royalGold/50 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-royalMaroon text-sm">Vikram & Neha Kapoor</span>
+                            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-medium">🎉 Haan, Zaroor Aayenge! (2 Guests)</span>
+                        </div>
+                        <p class="font-serifElegant text-lg text-gray-800 italic">
+                            "Baraat mein naachne ke liye hum bilkul taiyaar hain! Congratulations mere yaar, best wishes for this new chapter!"
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-royalGold/50 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-royalMaroon text-sm">Dr. Meera Malhotra</span>
+                            <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-medium">🎉 Haan, Zaroor Aayenge! (4 Guests)</span>
+                        </div>
+                        <p class="font-serifElegant text-lg text-gray-800 italic">
+                            "Sada khush raho aur ek doosre ka saath hamesha nibhao. Udaipur mein milte hain!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="royal-card-dark text-warmCream py-12 px-4 text-center border-t-2 border-royalGold">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <p class="font-royal text-2xl sm:text-3xl gold-text-gradient">
+                <span id="footer-groom">Aarav</span> &amp; <span id="footer-bride">Ananya</span>
+            </p>
+            <p class="font-serifElegant italic text-lg text-lightGold/80">
+                "Aapke aane se hamari khushiyan dugni ho jayengi. Darshanabhilashi: Samast Parivar"
+            </p>
+            <div class="pt-4 text-xs text-lightGold/50">
+                Made with ❤️ for Shubh Vivah • Click "Customize Card" anytime to edit details
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL FOR PHOTO GALLERY -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full bg-deepMaroon border-2 border-royalGold rounded-2xl overflow-hidden shadow-2xl">
+            <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 text-royalGold hover:bg-royalGold hover:text-deepMaroon transition flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain bg-black">
+            <div class="p-4 text-center bg-deepMaroon border-t border-royalGold/40">
+                <p id="lightbox-caption" class="font-serifElegant text-xl text-lightGold"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. CUSTOMIZE DETAILS MODAL -->
+    <div id="customize-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-warmCream border-2 border-royalGold rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCustomizeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-royalMaroon/10 text-royalMaroon hover:bg-royalMaroon hover:text-white transition flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-royalGold">Live Card Customizer</span>
+                <h3 class="font-royal text-2xl text-royalMaroon font-bold mt-1">Apni Shadi Ki Details Bharein</h3>
+                <p class="text-xs text-gray-600 mt-1">Yahan naam, tareekh aur venue badal kar turant apna invitation preview dekhein.</p>
+            </div>
+
+            <form onsubmit="applyCustomDetails(event)" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-royalMaroon mb-1">Dulha (Groom Name)</label>
+                        <input type="text" id="input-groom" value="Aarav" required class="w-full px-3.5 py-2.5 rounded-xl border border-royalGold bg-white text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-royalMaroon mb-1">Dulhan (Bride Name)</label>
+                        <input type="text" id="input-bride" value="Ananya" required class="w-full px-3.5 py-2.5 rounded-xl border border-royalGold bg-white text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-royalMaroon mb-1">Shadi Ki Tareekh (Wedding Date)</label>
+                    <input type="date" id="input-date" value="2026-12-14" required class="w-full px-3.5 py-2.5 rounded-xl border border-royalGold bg-white text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-royalMaroon mb-1">Venue Name & City</label>
+                    <input type="text" id="input-venue" value="The Oberoi Udaivilas, Udaipur" required class="w-full px-3.5 py-2.5 rounded-xl border border-royalGold bg-white text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-royalMaroon mb-1">Full Venue Address</label>
+                    <input type="text" id="input-address" value="Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001" required class="w-full px-3.5 py-2.5 rounded-xl border border-royalGold bg-white text-sm">
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeCustomizeModal()" class="w-1/3 py-3 rounded-xl border border-royalMaroon text-royalMaroon font-semibold text-sm hover:bg-royalMaroon/5">
+                        Cancel
+                    </button>
+                    <button type="submit" class="w-2/3 gold-btn text-deepMaroon font-bold py-3 rounded-xl shadow text-sm">
+                        Update Wedding Card ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. STATE & COUNTDOWN TIMER ---
+        let weddingTargetDate = new Date("2026-12-14T19:15:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingTargetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("cd-days").innerText = "00";
+                document.getElementById("cd-hours").innerText = "00";
+                document.getElementById("cd-mins").innerText = "00";
+                document.getElementById("cd-secs").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("cd-days").innerText = String(days).padStart(2, '0');
+            document.getElementById("cd-hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("cd-mins").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("cd-secs").innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- 2. FLOATING ROSE PETALS ---
+        function createPetals() {
+            const container = document.getElementById("petals-container");
+            const petalColors = ["#E11D48", "#F43F5E", "#D4AF37", "#FB7185"];
+            const petalCount = 14;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement("div");
+                petal.classList.add("petal");
+                const size = Math.random() * 10 + 10;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 10 + 12;
+                const delay = Math.random() * 10;
+                const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+
+                petal.style.left = `${left}vw`;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                petal.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" opacity="0.65"><path d="M12 2C8 6 4 10 4 14C4 18.4 7.6 22 12 22C16.4 22 20 18.4 20 14C20 10 16 6 12 2Z"/></svg>`;
+                container.appendChild(petal);
+            }
+        }
+        createPetals();
+
+        // --- 3. BACKGROUND CLASSICAL INDIAN RAGA CHIME (TONE.JS) ---
+        let isMusicPlaying = false;
+        let musicLoop = null;
+        let synth = null;
+
+        async function toggleMusic() {
+            const icon = document.getElementById("music-icon");
+            const text = document.getElementById("music-text");
+
+            try {
+                if (!isMusicPlaying) {
+                    await Tone.start();
+                    if (!synth) {
+                        // Gentle Sitar/Santoor-like plucked synth with reverb
+                        const reverb = new Tone.Reverb({ decay: 4, wet: 0.5 }).toDestination();
+                        synth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: "triangle" },
+                            envelope: { attack: 0.05, decay: 0.8, sustain: 0.2, release: 2.5 }
+                        }).connect(reverb);
+                        synth.volume.value = -12;
+
+                        // Raag Yaman / Kalyan soothing notes
+                        const ragaNotes = ["C4", "E4", "F#4", "G4", "B4", "C5", "B4", "G4", "F#4", "E4", "D4", "C4"];
+                        let index = 0;
+
+                        musicLoop = new Tone.Loop((time) => {
+                            const note = ragaNotes[index % ragaNotes.length];
+                            synth.triggerAttackRelease(note, "2n", time);
+                            index++;
+                        }, "1.2s");
+                    }
+                    Tone.Transport.start();
+                    musicLoop.start(0);
+                    isMusicPlaying = true;
+                    icon.className = "fas fa-music text-royalGold animate-pulse";
+                    text.innerText = "Playing Raag Yaman";
+                } else {
+                    musicLoop.stop();
+                    Tone.Transport.stop();
+                    isMusicPlaying = false;
+                    icon.className = "fas fa-volume-mute text-royalGold";
+                    text.innerText = "Shehnai & Sitar";
+                }
+            } catch (err) {
+                console.warn("Audio playback requires user interaction:", err);
+            }
+        }
+
+        // --- 4. MOBILE NAVIGATION TOGGLE ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // --- 5. EVENTS FILTER TABS ---
+        function filterEvents(category) {
+            const tabs = document.querySelectorAll(".event-tab");
+            tabs.forEach(tab => {
+                tab.classList.remove("bg-royalGold", "text-deepMaroon", "active");
+                tab.classList.add("text-lightGold", "border-royalGold/50");
+            });
+
+            event.currentTarget.classList.add("bg-royalGold", "text-deepMaroon", "active");
+            event.currentTarget.classList.remove("text-lightGold", "border-royalGold/50");
+
+            const cards = document.querySelectorAll(".event-card");
+            cards.forEach(card => {
+                if (category === "all" || card.getAttribute("data-category") === category) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // --- 6. PHOTO GALLERY LIGHTBOX ---
+        const galleryItems = [
+            {
+                src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85",
+                caption: "Shahi Andaz — Ek Nayi Shuruat"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1200&q=85",
+                caption: "Mehendi Ke Rang — Pyaar Ka Gehra Rang"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+                caption: "Khushiyon Ki Bahaar — Parivar Ke Sang"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+                caption: "Saath Janmon Ka Vaada — Hamesha Ke Liye"
+            }
+        ];
+
+        function openLightbox(index) {
+            const modal = document.getElementById("lightbox-modal");
+            const img = document.getElementById("lightbox-img");
+            const caption = document.getElementById("lightbox-caption");
+
+            img.src = galleryItems[index].src;
+            caption.innerText = galleryItems[index].caption;
+            modal.classList.remove("hidden");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox-modal").classList.add("hidden");
+        }
+
+        // --- 7. INTERACTIVE RSVP & BLESSINGS WALL ---
+        let blessingsTotal = 3;
+
+        function handleRSVPSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("guest-name").value.trim();
+            const count = document.getElementById("guest-count").value;
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const blessing = document.getElementById("guest-blessing").value.trim();
+
+            if (!name || !blessing) return;
+
+            const wall = document.getElementById("blessings-wall");
+            const badgeStyle = attendance.includes("Haan")
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-amber-100 text-amber-800";
+
+            const card = document.createElement("div");
+            card.className = "bg-white p-5 rounded-2xl border-2 border-royalGold shadow-md transition-all";
+            card.innerHTML = `
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                    <span class="font-bold text-royalMaroon text-sm">${escapeHTML(name)}</span>
+                    <span class="text-[11px] ${badgeStyle} px-2.5 py-0.5 rounded-full font-medium">${escapeHTML(attendance)} (${escapeHTML(count)} Guests)</span>
+                </div>
+                <p class="font-serifElegant text-lg text-gray-800 italic">"${escapeHTML(blessing)}"</p>
+            `;
+
+            wall.prepend(card);
+            blessingsTotal++;
+            document.getElementById("blessings-count").innerText = `${blessingsTotal} Blessings`;
+
+            // Show confirmation message & reset inputs
+            const toast = document.getElementById("rsvp-toast");
+            toast.classList.remove("hidden");
+            document.getElementById("rsvp-form").reset();
+
+            setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 5000);
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.innerText = str;
+            return div.innerHTML;
+        }
+
+        // --- 8. CUSTOMIZE DETAILS DRAWER/MODAL ---
+        function openCustomizeModal() {
+            document.getElementById("customize-modal").classList.remove("hidden");
+        }
+
+        function closeCustomizeModal() {
+            document.getElementById("customize-modal").classList.add("hidden");
+        }
+
+        function applyCustomDetails(e) {
+            e.preventDefault();
+            const groom = document.getElementById("input-groom").value.trim();
+            const bride = document.getElementById("input-bride").value.trim();
+            const rawDate = document.getElementById("input-date").value;
+            const venue = document.getElementById("input-venue").value.trim();
+            const address = document.getElementById("input-address").value.trim();
+
+            if (!groom || !bride || !rawDate || !venue) return;
+
+            // Update Couple Names across page
+            document.getElementById("hero-groom").innerText = groom;
+            document.getElementById("hero-bride").innerText = bride;
+            document.getElementById("footer-groom").innerText = groom;
+            document.getElementById("footer-bride").innerText = bride;
+            document.getElementById("nav-initials").innerText = `${groom.charAt(0).toUpperCase()} & ${bride.charAt(0).toUpperCase()}`;
+
+            document.querySelectorAll(".story-groom").forEach(el => el.innerText = groom);
+            document.querySelectorAll(".story-bride").forEach(el => el.innerText = bride);
+
+            // Update Venue & Maps Link
+            document.getElementById("hero-location-text").innerText = venue;
+            document.getElementById("venue-card-name").innerText = venue;
+            document.getElementById("venue-card-address").innerText = address;
+            document.getElementById("venue-map-link").href = `https://maps.google.com/?q=${encodeURIComponent(venue + " " + address)}`;
+
+            // Format Wedding Date & Surrounding Event Days
+            const mainDateObj = new Date(rawDate + "T19:15:00");
+            weddingTargetDate = mainDateObj.getTime();
+
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedMainDate = mainDateObj.toLocaleDateString('en-US', options);
+            document.getElementById("hero-date-text").innerText = formattedMainDate;
+
+            const day1Obj = new Date(mainDateObj);
+            day1Obj.setDate(mainDateObj.getDate() - 1);
+            const day3Obj = new Date(mainDateObj);
+            day3Obj.setDate(mainDateObj.getDate() + 1);
+
+            document.querySelectorAll(".event-day-1").forEach(el => el.innerText = day1Obj.toLocaleDateString('en-US', options));
+            document.querySelectorAll(".event-day-2").forEach(el => el.innerText = formattedMainDate);
+            document.querySelectorAll(".event-day-3").forEach(el => el.innerText = day3Obj.toLocaleDateString('en-US', options));
+
+            updateCountdown();
+            closeCustomizeModal();
+        }
+    </script>
+</body>
+</html>
